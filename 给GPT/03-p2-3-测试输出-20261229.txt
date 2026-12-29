@@ -1,0 +1,121 @@
+== P2-3 测试输出 2026-12-29 14:45:59 ==
+python: Python 3.13.14
+cwd: /d/desk-top/NVIDIA DGX Spark黑客松/Overflow/agent-arena
+
+== 1/3 新增测试 -v 原始输出 ==
+test_arbiter_fallback_deterministic (tests.test_analysis_engine_mock.TestAgentsAndDegrade.test_arbiter_fallback_deterministic)
+Arbiter 全败 → 确定性兜底（fallback.conclusion + refuted 透传）。 ... ok
+test_deepen_failures_placeholder_chain (tests.test_analysis_engine_mock.TestAgentsAndDegrade.test_deepen_failures_placeholder_chain)
+Deepen 失败 → 占位链 + deepen_failures。 ... ok
+test_scout_degrade_rule_baseline (tests.test_analysis_engine_mock.TestAgentsAndDegrade.test_scout_degrade_rule_baseline)
+Scout 调用失败 → 规则基线假设（dry.coverage_notes）。 ... ok
+test_severity_floor_preserved (tests.test_analysis_engine_mock.TestAgentsAndDegrade.test_severity_floor_preserved)
+severity_floor：LLM 降级被打回规则级别（report.apply_severity_floor）。 ... ok
+test_verify_degrade_rule_confirm (tests.test_analysis_engine_mock.TestAgentsAndDegrade.test_verify_degrade_rule_confirm)
+Verify 解析再败 → 规则证实 + degraded=True + verify_degraded。 ... ok
+test_each_call_path_capacity_call_sites (tests.test_analysis_engine_mock.TestCapacity.test_each_call_path_capacity_call_sites)
+源码可定位 4+1 个容量校验调用点（S-1）。 ... ok
+test_each_call_path_checks_capacity (tests.test_analysis_engine_mock.TestCapacity.test_each_call_path_checks_capacity)
+scout/verify/deepen/arbiter 每次 gateway.complete 前都有容量校验。 ... ok
+test_sentinel_zero_rejected (tests.test_analysis_engine_mock.TestCapacity.test_sentinel_zero_rejected)
+sentinel 0/未配置容量 → 引擎入口拒绝（fail-closed）。 ... ok
+test_response_lost_maps_model_call_unknown (tests.test_analysis_engine_mock.TestF3Mapping.test_response_lost_maps_model_call_unknown)
+响应丢失（FaultType.RESPONSE_LOST）→ model_call_unknown。 ... ok
+test_timeout_maps_model_call_unknown (tests.test_analysis_engine_mock.TestF3Mapping.test_timeout_maps_model_call_unknown)
+发送后超时（FaultType.TIMEOUT）→ model_call_unknown。 ... ok
+test_unconfirmed_maps_model_call_unknown (tests.test_analysis_engine_mock.TestF3Mapping.test_unconfirmed_maps_model_call_unknown)
+无法确认执行状态（网关直接抛 ModelCallUnknownError）→ model_call_unknown。 ... ok
+test_unknown_no_auto_resend_same_operation_id (tests.test_analysis_engine_mock.TestF3Mapping.test_unknown_no_auto_resend_same_operation_id)
+UNKNOWN 后不自动重发：同 operation_id 的 requested 恰好 1 次。 ... ok
+test_agent0_report_real_trace (tests.test_analysis_engine_mock.TestRealMockPipeline.test_agent0_report_real_trace)
+Agent0/Report 真实执行轨迹（journal 事件 + tool_call 记录）。 ... ok
+test_analysis_result_business_keys (tests.test_analysis_engine_mock.TestRealMockPipeline.test_analysis_result_business_keys)
+AnalysisResult 业务键名齐全（R3 §4.2）。 ... ok
+test_full_pipeline_no_dry_shortcut (tests.test_analysis_engine_mock.TestRealMockPipeline.test_full_pipeline_no_dry_shortcut)
+全 pipeline 走完 7 阶段；实现源码无 _dry_ 捷径（NC-A4 对照）。 ... ok
+test_prompt_assembly_uses_quarantine (tests.test_analysis_engine_mock.TestRealMockPipeline.test_prompt_assembly_uses_quarantine)
+prompt 副本仅出自 quarantine 渲染（H6；NC-H6b 对照）。 ... ok
+test_agenthandoff_not_migrated (tests.test_analysis_engine_mock.TestSchemaModels.test_agenthandoff_not_migrated)
+AgentHandoff 不搬（仅基线记录）——产品侧无对应校验器（标注）。 ... ok
+test_attack_chain (tests.test_analysis_engine_mock.TestSchemaModels.test_attack_chain) ... ok
+test_bool_lax_semantics_spot (tests.test_analysis_engine_mock.TestSchemaModels.test_bool_lax_semantics_spot)
+bool lax 32 接受 19 拒关键点（M15 patch1 语义）。 ... ok
+test_final_report_finding_conf_coerce (tests.test_analysis_engine_mock.TestSchemaModels.test_final_report_finding_conf_coerce) ... ok
+test_final_report_none_to_empty (tests.test_analysis_engine_mock.TestSchemaModels.test_final_report_none_to_empty) ... ok
+test_final_report_refuted_conf_coerce (tests.test_analysis_engine_mock.TestSchemaModels.test_final_report_refuted_conf_coerce) ... ok
+test_hypothesis_set_nested (tests.test_analysis_engine_mock.TestSchemaModels.test_hypothesis_set_nested) ... ok
+test_verification_result_bounds_and_bool_lax (tests.test_analysis_engine_mock.TestSchemaModels.test_verification_result_bounds_and_bool_lax) ... ok
+test_verification_set (tests.test_analysis_engine_mock.TestSchemaModels.test_verification_set) ... ok
+test_vuln_hypothesis_validate (tests.test_analysis_engine_mock.TestSchemaModels.test_vuln_hypothesis_validate) ... ok
+test_unknown_not_aggregated_zero (tests.test_analysis_engine_mock.TestUnknownBilling.test_unknown_not_aggregated_zero) ... ok
+test_bound_tool_matches_snapshot (tests.test_analysis_input_boundary.TestBoundToolSnapshot.test_bound_tool_matches_snapshot)
+工具结果与快照内容一致。 ... ok
+test_snapshot_assignment_fails (tests.test_analysis_input_boundary.TestBoundToolSnapshot.test_snapshot_assignment_fails)
+对快照赋值失败（MappingProxyType）。 ... ok
+test_snapshot_isolated_from_caller_mutation (tests.test_analysis_input_boundary.TestBoundToolSnapshot.test_snapshot_isolated_from_caller_mutation)
+绑定后改调用方原始字典不影响工具结果。 ... ok
+test_bad_paths_contract (tests.test_analysis_input_boundary.TestInputLimits.test_bad_paths_contract) ... ok
+test_binary_skipped_and_disclosed (tests.test_analysis_input_boundary.TestInputLimits.test_binary_skipped_and_disclosed) ... ok
+test_duplicate_normalized_path_contract (tests.test_analysis_input_boundary.TestInputLimits.test_duplicate_normalized_path_contract) ... ok
+test_file_too_large_skipped_and_disclosed (tests.test_analysis_input_boundary.TestInputLimits.test_file_too_large_skipped_and_disclosed) ... ok
+test_input_manifest_and_hash (tests.test_analysis_input_boundary.TestInputLimits.test_input_manifest_and_hash) ... ok
+test_max_files_rejects_whole_input (tests.test_analysis_input_boundary.TestInputLimits.test_max_files_rejects_whole_input) ... ok
+test_non_str_value_contract (tests.test_analysis_input_boundary.TestInputLimits.test_non_str_value_contract) ... ok
+test_normalization_backslash_and_dot_prefix (tests.test_analysis_input_boundary.TestInputLimits.test_normalization_backslash_and_dot_prefix) ... ok
+test_prompt_text_limit_rejects (tests.test_analysis_input_boundary.TestInputLimits.test_prompt_text_limit_rejects) ... ok
+test_total_limit_deterministic_fill (tests.test_analysis_input_boundary.TestInputLimits.test_total_limit_deterministic_fill) ... ok
+test_boundary_marker_neutralized (tests.test_analysis_input_boundary.TestQuarantineBoundary.test_boundary_marker_neutralized)
+内容内 UNTRUSTED_DATA 标记被中和（R2）。 ... ok
+test_injection_trigger_neutralized_in_prompt (tests.test_analysis_input_boundary.TestQuarantineBoundary.test_injection_trigger_neutralized_in_prompt) ... ok
+test_no_text_outside_blocks (tests.test_analysis_input_boundary.TestQuarantineBoundary.test_no_text_outside_blocks)
+文件内容/路径/标签不出现在 UNTRUSTED_DATA 数据块之外。 ... ok
+test_no_text_outside_blocks_negative_control_shape (tests.test_analysis_input_boundary.TestQuarantineBoundary.test_no_text_outside_blocks_negative_control_shape)
+负控形态：块外拼接文件文本的构造应可被本断言捕获（NC-H6a）。 ... ok
+test_prompt_assembly_uses_quarantine_render (tests.test_analysis_input_boundary.TestQuarantineBoundary.test_prompt_assembly_uses_quarantine_render)
+prompt 正文由 render_data_block / render_sections 产出（H6）。 ... ok
+test_render_sections_quarantines_intermediate (tests.test_analysis_input_boundary.TestQuarantineBoundary.test_render_sections_quarantines_intermediate)
+中间产物（假设 JSON）同等消毒。 ... ok
+test_en_deterministic_text_zero_cjk (tests.test_analysis_report_lang.TestBilingualReport.test_en_deterministic_text_zero_cjk)
+en 模式确定性文案零 CJK（固定 ASCII 输入；模型输出不在此层——边界已知）。 ... ok
+test_en_golden_items (tests.test_analysis_report_lang.TestBilingualReport.test_en_golden_items)
+英文金标逐项比较（t() 表迁移回归基准）。 ... ok
+test_report_en_fragments (tests.test_analysis_report_lang.TestBilingualReport.test_report_en_fragments)
+en 报告（md/html/json）关键片段逐段比较。 ... ok
+test_report_zh_fragments (tests.test_analysis_report_lang.TestBilingualReport.test_report_zh_fragments) ... ok
+test_zh_golden_items (tests.test_analysis_report_lang.TestBilingualReport.test_zh_golden_items) ... ok
+test_dynamic_keys_enumerable_and_subset (tests.test_analysis_report_lang.TestKeySetConsistency.test_dynamic_keys_enumerable_and_subset)
+动态键可完整枚举且 ⊆ 静态键（不计入缺键静默）。 ... ok
+test_key_set_matches_main_project_extracts (tests.test_analysis_report_lang.TestKeySetConsistency.test_key_set_matches_main_project_extracts)
+静态键集合 == 主项目 AST 提取的 98 键（内嵌期望集合核对）。 ... ok
+test_no_key_deleted_regression (tests.test_analysis_report_lang.TestKeySetConsistency.test_no_key_deleted_regression)
+删键 → 红（NC-H10 对照）：98 键一个不能少。 ... ok
+test_static_key_count_and_distribution (tests.test_analysis_report_lang.TestKeySetConsistency.test_static_key_count_and_distribution) ... ok
+test_unknown_key_raises_no_silent_fallback (tests.test_analysis_report_lang.TestKeySetConsistency.test_unknown_key_raises_no_silent_fallback)
+未知键显式 KeyError（不静默降级）。 ... ok
+
+----------------------------------------------------------------------
+Ran 56 tests in 0.727s
+
+OK
+exit_code: 0
+
+== 2/3 全量 discover 原始输出（尾部） ==
+..........ss....................................................................................................................................xxxxx............x.................................................................................................................................................................................................................................................................................................................................................................................................................s........................................................................................................................................
+----------------------------------------------------------------------
+Ran 700 tests in 130.432s
+
+OK (skipped=3, expected failures=6)
+
+== 3/3 verify-arena.sh 原始输出（尾部） ==
+== 3/3 credential grep (fake key must be 0 hits in demo dir) ==
+credential hits in C:\Users\Lenovo\AppData\Local\Temp/arena-verify-VDoZkW: 0
+
+== 4/4 core acceptance info (informational, M5) ==
+demo closed loop: tasks=2/2 evidence=8/8 ledger=10/10 (fresh-run counts above)
+state sequence: SYNCING->READY->RUNNING->VERIFYING->SUBMITTING->SETTLED
+-- old-88 assertion set (10 files) single run --
+Ran 88 tests in 7.981s
+
+OK
+
+verify-arena: PASS (tests_ran=700 tests_rc=0 demo_rc=0 cred_hits=0)
