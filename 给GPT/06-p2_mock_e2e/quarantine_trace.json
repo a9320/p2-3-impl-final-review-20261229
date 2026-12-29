@@ -1,0 +1,27 @@
+{
+  "run_id": "p2-3-mock-e2e-001",
+  "generated_at": "2026-12-29T06:50:33.695753+00:00",
+  "source_repo": "Overflow/agent-arena",
+  "source_commit": "ce9e4dd78b853e0d9e2cb94ff014327a4fd6bcec",
+  "schema_version": "analysis-result/0.3.0",
+  "python": "3.13.14",
+  "config_fingerprint": "e36275a2fb5b42743dd28a85bee0f02a3e7823465195a4a93b20ba1a17e18a1b",
+  "quarantine_stats": {
+    "files_total": 2,
+    "files_changed": 0,
+    "chars_removed": 0,
+    "patterns_neutralized": 0,
+    "markers_neutralized": 0,
+    "changed_files": []
+  },
+  "render_trace": {
+    "files_total": 2,
+    "files_changed": 0,
+    "chars_removed": 0,
+    "patterns_neutralized": 0,
+    "markers_neutralized": 0,
+    "changed_files": [],
+    "block_leak_check": "prompt 正文仅由 render_data_block/render_sections 产出（见 tests/test_analysis_input_boundary.py::TestQuarantineBoundary::test_no_text_outside_blocks）"
+  },
+  "safe_file_keys": "[REDACTED]"
+}
